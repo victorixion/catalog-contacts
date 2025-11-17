@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ANXOR – Wallet Cards</title>
+
+<style>
+  body {
+    background: #f2f3f7;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, sans-serif;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* ==== APPLE WALLET STYLE MOBILE ==== */
+  .wallet-card {
+    width: 100%;
+    max-width: 360px;
+    margin: auto;
+    background: linear-gradient(165deg, #ffffff 5%, #f1f3f5 50%, #e7e9eb 100%);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 15px 30px rgba(0,0,0,0.16),
+      0 4px 10px rgba(0,0,0,0.08),
+      inset 0 1px 1px rgba(255,255,255,0.6);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+  }
+
+  .wallet-card:active {
+    transform: scale(0.98);
+  }
+
+  /* Gloss reflection */
+  .wallet-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 180%;
+    height: 120px;
+    background: linear-gradient(
+      115deg,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,255,255,0.12) 55%,
+      rgba(255,255,255,0) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Header */
+  .wallet-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+  }
+
+  .wallet-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background-image: url('ISOTIPO.png');
+    background-size: contain; /* evita aplastar colores → MUY IMPORTANTE */
+    background-repeat: no-repeat;
+    background-position: center;
+
+    /* Mayor brillo y contraste (Apple-like) */
+    filter: brightness(1.15) contrast(1.15) saturate(1.25);
+
+    /* Bordes internos estilo iOS */
+    box-shadow:
+      0 4px 10px rgba(0,0,0,0.25),
+      inset 0 1px 2px rgba(255,255,255,0.65),
+      inset 0 -1px 1px rgba(0,0,0,0.1);
+    
+    background-color: white; /* Esto elimina el efecto “apagado” */
+    }
+
+  .wallet-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -0.3px;
+  }
+
+  .wallet-body {
+    padding: 18px;
+    color: #333;
+    line-height: 1.5;
+    font-size: 0.98rem;
+  }
+
+  .wallet-body p {
+    margin-bottom: 10px;
+  }
+
+  .icon-contact {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: middle;
+  opacity: 0.9;
+}   
+
+  /* CENTRADO DEFINITIVO */
+  .wallet-btn-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 25px;
+  }
+
+  /* Botón estilo iOS */
+  .wallet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #0061ff;
+    color: white;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    border: none;
+    box-shadow:
+      0 6px 14px rgba(0,90,255,0.28),
+      inset 0 1px 2px rgba(255,255,255,0.3);
+    transition: 0.25s ease;
+    }
+
+  .wallet-btn:active {
+    background: #003ec7;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ████████████████████████████████████ -->
+<!--            SUCURSAL NICARAGUA        -->
+<!-- ████████████████████████████████████ -->
+
+<div class="wallet-card"
+  data-title="Oficina Nicaragua"
+  data-address="km 7 Carretera Sur - 1CS 1CO, Managua, Nicaragua"
+  data-phone="+505 2269-3383"
+  data-email="info@nic.anxor.com">
+
+  <div class="wallet-header">
+    <div class="wallet-logo"></div>
+    <div class="wallet-title">Oficina Nicaragua</div>
+  </div>
+
+  <div class="wallet-body">
+    <p><strong>Dirección:</strong><br> km 7 Carretera Sur - 1CS 1CO, Managua, Nicaragua</p>
+    <p><strong>Teléfono:</strong><br> +505 2269-3383</p>
+    <p><strong>Email:</strong><br> info@nic.anxor.com</p>
+  </div>
+
+  <div class="wallet-btn-container">
+  <button class="wallet-btn save-contact">
+    <svg class="icon-contact" viewBox="0 0 24 24">
+      <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"
+            fill="currentColor"/>
+    </svg>
+    Guardar contacto
+  </button>
+</div>
+</div>
+
+<!-- ████████████████████████████████████ -->
+<!--            SUCURSAL GUATEMALA        -->
+<!-- ████████████████████████████████████ -->
+
+<div class="wallet-card"
+  data-title="Oficina Guatemala"
+  data-address="3era avenida 13-78 zona 10, City Group nivel 8, Ciudad de Guatemala, Guatemala"
+  data-phone="+502 3760-7374"
+  data-email="info.gt@anxor.com">
+
+  <div class="wallet-header">
+    <div class="wallet-logo"></div>
+    <div class="wallet-title">Oficina Guatemala</div>
+  </div>
+
+  <div class="wallet-body">
+    <p><strong>Dirección:</strong><br> 3era avenida 13-78 zona 10</p>
+    <p><strong>Teléfono:</strong><br> +502 3760-7374</p>
+    <p><strong>Email:</strong><br> info.gt@anxor.com</p>
+  </div>
+
+  <div class="wallet-btn-container">
+    <button class="wallet-btn save-contact">Guardar contacto</button>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████ -->
+<!--            SUCURSAL HONDURAS         -->
+<!-- ████████████████████████████████████ -->
+
+<div class="wallet-card"
+  data-title="Oficina Honduras"
+  data-address="Complejo Empresarial Paseo Alto, Ofibodega #1, Avenida la Paz, Col. Lara, Tegucigalpa, Honduras"
+  data-phone="+504 8820-4013"
+  data-email="info.hn@anxor.com">
+
+  <div class="wallet-header">
+    <div class="wallet-logo"></div>
+    <div class="wallet-title">Oficina Honduras</div>
+  </div>
+
+  <div class="wallet-body">
+    <p><strong>Dirección:</strong><br> Complejo Empresarial Paseo Alto, Ofibodega #1</p>
+    <p><strong>Teléfono:</strong><br> +504 8820-4013</p>
+    <p><strong>Email:</strong><br> info.hn@anxor.com</p>
+  </div>
+
+  <div class="wallet-btn-container">
+    <button class="wallet-btn save-contact">Guardar contacto</button>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████ -->
+<!--           SUCURSAL COSTA RICA        -->
+<!-- ████████████████████████████████████ -->
+
+<div class="wallet-card"
+  data-title="Oficina Costa Rica"
+  data-address="Paso a desnivel frente a Multiplaza Escazú, Edificio VMG piso 1, Guachipelín de Escazú, San José, Costa Rica"
+  data-phone="+506 2505-5431"
+  data-email="info.cr@anxor.com">
+
+  <div class="wallet-header">
+    <div class="wallet-logo"></div>
+    <div class="wallet-title">Oficina Costa Rica</div>
+  </div>
+
+  <div class="wallet-body">
+    <p><strong>Dirección:</strong><br> Edificio VMG piso 1, Guachipelín de Escazú</p>
+    <p><strong>Teléfono:</strong><br> +506 2505-5431</p>
+    <p><strong>Email:</strong><br> info.cr@anxor.com</p>
+  </div>
+
+  <div class="wallet-btn-container">
+    <button class="wallet-btn save-contact">Guardar contacto</button>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████ -->
+<!--               SUCURSAL USA           -->
+<!-- ████████████████████████████████████ -->
+
+<div class="wallet-card"
+  data-title="Oficina USA"
+  data-address="15800 Pines Blvd. Suite 3094, Pembroke Pines, FL 33027, USA"
+  data-phone="+1 954-203-5434"
+  data-email="info.usa@anxor.com">
+
+  <div class="wallet-header">
+    <div class="wallet-logo"></div>
+    <div class="wallet-title">Oficina USA</div>
+  </div>
+
+  <div class="wallet-body">
+    <p><strong>Dirección:</strong><br> 15800 Pines Blvd. Suite 3094</p>
+    <p><strong>Teléfono:</strong><br> +1 954-203-5434</p>
+    <p><strong>Email:</strong><br> info.usa@anxor.com</p>
+  </div>
+
+  <div class="wallet-btn-container">
+    <button class="wallet-btn save-contact">Guardar contacto</button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.save-contact').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.wallet-card');
+    const title = card.dataset.title;
+    const address = card.dataset.address;
+    const phone = card.dataset.phone;
+    const email = card.dataset.email;
+
+    const vcf = `
+BEGIN:VCARD
+VERSION:3.0
+FN:${title}
+ORG:ANXOR Ingeniería S.A.
+TEL;TYPE=WORK,VOICE:${phone}
+ADR;TYPE=WORK:;;${address};;;;
+EMAIL;TYPE=PREF,INTERNET:${email}
+END:VCARD
+`.trim();
+
+    const blob = new Blob([vcf], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${title.replace(/\s+/g, '_')}.vcf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+});
+</script>
+
+</body>
+</html>
